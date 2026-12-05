@@ -1,0 +1,36 @@
+title: OWASP Top 10
+summary: The ten risks that break web applications most often, each one read, tested by hand, and then exploited on a machine of your own.
+description: |
+  The OWASP Top 10 is the security world's shortlist of the most important ways web
+  applications go wrong. This path takes all ten, in the 2025 order, and turns each into a
+  short lesson and a live machine you attack yourself.
+
+  Every module follows the same shape: what the weakness is, how to find it, which tools
+  to reach for, and then a target where you prove it by capturing a `udsm{...}` flag. Each
+  flag sits exactly where the weakness lets you reach — the lesson tells you why it is
+  there and why the bug makes it reachable. You finish knowing not just the trick, but the
+  fix.
+
+  It opens with a hands-on Burp Suite guide, because Burp is the tool you will use in
+  almost every module after it. Beginner to intermediate: no prior web-hacking needed, but
+  you should be comfortable in a terminal.
+
+  Only ever test systems you own or have written permission to test. The machines in this
+  path are yours — attack them freely.
+
+  Authored by tito-devsec for the UDSM Cyber Club.
+difficulty: medium
+icon: shield-keyhole
+order: 20
+modules:
+  - burp-suite-basics
+  - a01-broken-access-control
+  - a02-security-misconfiguration
+  - a03-supply-chain-failures
+  - a04-cryptographic-failures
+  - a05-injection
+  - a06-insecure-design
+  - a07-authentication-failures
+  - a08-integrity-failures
+  - a09-logging-failures
+  - a10-exceptional-conditions

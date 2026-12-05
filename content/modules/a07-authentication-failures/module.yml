@@ -1,0 +1,59 @@
+title: "A07: Authentication Failures"
+summary: Weak passwords, no lockout, flimsy reset codes. Brute-force a 4-digit admin PIN that nothing protects.
+description: |
+  Authentication Failures covers every way an application's proof of identity can be fooled:
+  weak and default passwords, logins and resets with no rate limit or lockout, guessable reset
+  codes, and weak session management. This module shows how to test each, how to run a brute
+  force with a terminal loop or Burp Intruder, and how rate limiting, strong tokens and MFA
+  shut it down. The lab is an admin reset guarded only by a 4-digit PIN with no limit on tries.
+
+  Authored by tito-devsec for the UDSM Cyber Club.
+category: web
+difficulty: medium
+minutes: 40
+icon: fingerprint
+updated: "2026-12-03"
+order: 80
+sequential: true
+chapters:
+  - title: The weakness
+    sections:
+      - title: What Authentication Failures are
+        file: 01-what-are-authentication-failures.md
+        questions:
+          - id: ratelimit
+            question: What control, applied after a few failed tries, stops an attacker from guessing endlessly? (two words, or "lockout")
+            answer: [rate limiting, "rate limit", "rate-limiting", lockout, "rate limiting and lockout"]
+            format: "**** ********"
+          - id: mfa
+            question: What defence means a stolen password alone is not enough to log in? (three letters)
+            answer: [mfa, "multi-factor authentication", 2fa, "two-factor authentication"]
+            format: "***"
+          - id: keyspace
+            question: How many possibilities does a 4-digit PIN have?
+            answer: ["10000", "10,000", "10 000"]
+            format: "*****"
+            xp: 10
+  - title: The lab
+    sections:
+      - title: "Lab: brute-forcing the reset PIN"
+        file: 02-lab-pin-brute-force.md
+        machine:
+          image: club/owasp-a07:latest
+          port: 80
+          flag: udsm{rate_limit_and_mfa_[USER_HASH]}
+        questions:
+          - id: status
+            question: Which HTTP status does a wrong PIN return, letting your loop spot the right one when it differs?
+            answer: ["401", "401 unauthorized", unauthorized]
+            format: "***"
+            xp: 20
+          - id: missing
+            question: Which missing control let you try every PIN? (two words — ___ limiting)
+            answer: [rate limiting, "rate limit", "rate-limiting", "no rate limit", lockout]
+            format: "**** ********"
+            xp: 20
+          - id: flag
+            question: What is the flag shown after the admin reset?
+            flag: true
+            xp: 40

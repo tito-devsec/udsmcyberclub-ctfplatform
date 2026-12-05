@@ -1,0 +1,60 @@
+title: "A03: Software Supply Chain Failures"
+summary: Your app is built from other people's code. If an update or dependency is unverified, you inherit whatever it carries.
+description: |
+  New in the 2025 Top 10, Software Supply Chain Failures covers the risk that comes from
+  everything your application is built on: libraries and their transitive dependencies, base
+  images, build tools, CDN scripts, and auto-updates. This module explains why a single bad
+  link compromises everyone, how to inventory and scan what you depend on, and how to pin and
+  verify it. The lab is an updater that applies whatever feed it is pointed at, with no
+  signature check.
+
+  Authored by tito-devsec for the UDSM Cyber Club.
+category: web
+difficulty: medium
+minutes: 35
+icon: file-zipper
+updated: "2026-12-03"
+order: 40
+sequential: true
+chapters:
+  - title: The weakness
+    sections:
+      - title: What Software Supply Chain Failures are
+        file: 01-what-are-supply-chain-failures.md
+        questions:
+          - id: transitive
+            question: What word describes dependencies you never added directly, pulled in by the libraries you did add?
+            answer: [transitive, "transitive dependencies"]
+            format: "**********"
+          - id: sbom
+            question: What is the inventory of every component and version in your app called? (three letters)
+            answer: [sbom, "software bill of materials"]
+            format: "****"
+          - id: verify
+            question: Before applying an update or trusting a package, you should check its source is pinned and verify its what?
+            answer: [signature, signatures, "signature or checksum", checksum, "digital signature"]
+            format: "*********"
+            xp: 10
+  - title: The lab
+    sections:
+      - title: "Lab: the update that trusts anything"
+        file: 02-lab-untrusted-update.md
+        machine:
+          image: club/owasp-a03:latest
+          port: 80
+          flag: udsm{verify_before_you_trust_code_[USER_HASH]}
+        questions:
+          - id: feed
+            question: Which feed name did you point the updater at to get the flag?
+            answer: [rogue, "feed=rogue", "?feed=rogue"]
+            format: "*****"
+            xp: 20
+          - id: missing
+            question: Which check does the updater skip, so it trusts any feed? (it never verifies the ___)
+            answer: [signature, signatures, "the signature", source]
+            format: "*********"
+            xp: 20
+          - id: flag
+            question: What is the flag the rogue feed delivers?
+            flag: true
+            xp: 40

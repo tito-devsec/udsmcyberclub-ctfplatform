@@ -1,0 +1,59 @@
+title: "A09: Security Logging & Alerting Failures"
+summary: The break-in was recorded and nobody looked. Play detective — read the access log, find the intruder, recover what they stole.
+description: |
+  Security Logging & Alerting Failures is the risk that an application cannot detect or respond
+  to an attack, because it does not log the right events, does not watch them, or does not raise
+  an alert. This module covers what to log, how to protect and centralise it, and how to read
+  logs to reconstruct an intrusion. The lab is a blue-team exercise: the club was raided, the
+  whole attack is in the access log, and nobody was watching.
+
+  Authored by tito-devsec for the UDSM Cyber Club.
+category: web
+difficulty: easy
+minutes: 30
+icon: list
+updated: "2026-12-03"
+order: 100
+sequential: true
+chapters:
+  - title: The weakness
+    sections:
+      - title: What Logging & Alerting Failures are
+        file: 01-what-are-logging-failures.md
+        questions:
+          - id: both
+            question: Besides successful logins, which events are commonly missed but vital to log? (___ logins)
+            answer: [failed, "failed logins", failures, "failed login"]
+            format: "******"
+          - id: alert
+            question: Logs are no use if nobody looks. What must be raised automatically when something suspicious happens?
+            answer: [alert, "an alert", alerts, alerting]
+            format: "*****"
+          - id: siem
+            question: What kind of platform collects logs at scale and fires alerts automatically? (four letters)
+            answer: [siem, "security information and event management"]
+            format: "****"
+            xp: 10
+  - title: The lab
+    sections:
+      - title: "Lab: find the intruder in the log"
+        file: 02-lab-read-the-logs.md
+        machine:
+          image: club/owasp-a09:latest
+          port: 80
+          flag: udsm{logs_reveal_the_intruder_[USER_HASH]}
+        questions:
+          - id: ip
+            question: Which IP address in the log is the attacker's?
+            answer: ["10.10.14.9"]
+            format: "**.**.**.*"
+            xp: 20
+          - id: status
+            question: Which status code did the attacker's export request return, marking the successful theft?
+            answer: ["200", "200 ok", ok]
+            format: "***"
+            xp: 20
+          - id: flag
+            question: What is the flag in the stolen member-data export?
+            flag: true
+            xp: 40

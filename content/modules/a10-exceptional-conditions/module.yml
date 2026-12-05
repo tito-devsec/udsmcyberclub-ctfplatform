@@ -1,0 +1,60 @@
+title: "A10: Mishandling of Exceptional Conditions"
+summary: Break the check on purpose and the vault opens. When error handling fails open instead of closed.
+description: |
+  New in the 2025 Top 10, Mishandling of Exceptional Conditions is the risk that an application
+  fails to prevent, detect, or respond to unusual situations and slips into an insecure state —
+  most dangerously by failing open, where an error grants access instead of denying it. This
+  module covers feeding the unexpected (wrong type, empty, extreme, malformed), leaked stack
+  traces, and the fail-closed principle. The lab is a vault whose clearance check lets you in
+  when it cannot read your clearance.
+
+  Authored by tito-devsec for the UDSM Cyber Club.
+category: web
+difficulty: medium
+minutes: 30
+icon: bug
+updated: "2026-12-03"
+order: 110
+sequential: true
+chapters:
+  - title: The weakness
+    sections:
+      - title: What Mishandling Exceptional Conditions is
+        file: 01-what-is-mishandling-exceptions.md
+        questions:
+          - id: failclosed
+            question: On an error inside a security check, a safe system denies. What is this principle called? (fail ___)
+            answer: [closed, "fail closed", "fail-closed"]
+            format: "******"
+          - id: failopen
+            question: The dangerous opposite, where an error grants access, is called what? (fail ___)
+            answer: [open, "fail open", "fail-open"]
+            format: "****"
+          - id: leak
+            question: What detailed error output, dumped to the user, often leaks file paths and queries?
+            answer: [stack trace, "a stack trace", stacktrace, "stack-trace", traceback]
+            format: "***** *****"
+            xp: 10
+  - title: The lab
+    sections:
+      - title: "Lab: the vault that fails open"
+        file: 02-lab-fail-open-vault.md
+        machine:
+          image: club/owasp-a10:latest
+          port: 80
+          flag: udsm{fail_closed_on_errors_[USER_HASH]}
+        questions:
+          - id: input
+            question: What kind of clearance value made the check throw and open the vault? (not a ___)
+            answer: [number, "not a number", "non-numeric", "a non-number", "non numeric"]
+            format: "******"
+            xp: 20
+          - id: level
+            question: Which clearance level was actually required to open the vault?
+            answer: ["5", five]
+            format: "*"
+            xp: 20
+          - id: flag
+            question: What is the flag inside the vault?
+            flag: true
+            xp: 40

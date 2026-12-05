@@ -1,0 +1,123 @@
+title: Burp Suite for Beginners
+summary: Learn the one tool you will use in almost every other module — read, pause and edit web traffic, then prove it on two machines.
+description: |
+  Burp Suite is a proxy that sits between your browser and a website so you can see and
+  change every request. This module starts from zero: what a proxy is, how to open Burp in
+  your attack box, and how to use its two workhorse tools — Intercept and Repeater — plus the
+  decoders you need to read values a site tries to hide.
+
+  It ends with two short machines. In the first you catch a request and change one word to
+  pass a check; in the second you replay a purchase to buy something the shop never offered.
+  Finish both and the rest of the OWASP Top 10 path will feel like home.
+
+  Authored by tito-devsec for the UDSM Cyber Club.
+category: web
+difficulty: easy
+minutes: 45
+icon: browser
+updated: "2026-12-03"
+order: 10
+sequential: true
+chapters:
+  - title: Meeting Burp
+    sections:
+      - title: What Burp Suite is, and why a proxy matters
+        file: 01-what-is-burp.md
+        questions:
+          - id: proxy
+            question: What do we call a tool that sits between your browser and a website, passing traffic through so you can read and change it?
+            answer: [proxy, a proxy]
+            format: "*****"
+          - id: edition
+            question: Which free edition of Burp is in your attack box?
+            answer: [community, community edition, burp community]
+            format: "*********"
+          - id: trust
+            question: When they differ, does a server act on what the page displayed, or on what arrives in the request?
+            answer: [the request, request]
+            format: "*** *******"
+            xp: 10
+      - title: Open Burp in your attack box
+        file: 02-start-burp-in-the-box.md
+        questions:
+          - id: targetname
+            question: In your attack box, which name does your lab machine always answer to?
+            answer: [target, "http://target", "http://target/"]
+            format: "******"
+          - id: order
+            question: Should you open Burp before or after you start browsing the target, so its traffic flows through Burp?
+            answer: [before]
+            format: "******"
+          - id: history
+            question: Which Proxy sub-tab lists every request and response Burp has seen?
+            answer: [http history, "http(history)", history, httphistory]
+            format: "**** *******"
+            xp: 10
+  - title: The two tools you will live in
+    sections:
+      - title: Intercept and HTTP history
+        file: 03-intercept-and-history.md
+        questions:
+          - id: hold
+            question: When Intercept is on and a request is held, which button sends it on to the server (perhaps after you edit it)?
+            answer: [forward]
+            format: "*******"
+          - id: drop
+            question: Which button throws a held request away so the server never receives it?
+            answer: [drop]
+            format: "****"
+          - id: lengthfix
+            question: If you change the length of a request body, Burp fixes which header for you?
+            answer: [content-length, "content length", contentlength]
+            format: "**************"
+            xp: 10
+      - title: Repeater, Inspector and Decoder
+        file: 04-repeater-and-inspector.md
+        questions:
+          - id: sendto
+            question: You right-click a request and choose "Send to ___" to send the same request over and over while editing it. Send to what?
+            answer: [repeater, "send to repeater"]
+            format: "********"
+          - id: loop
+            question: What three-step loop is the core of manual testing in Repeater? (edit, ___, read)
+            answer: [send]
+            format: "****"
+          - id: base64
+            question: Turning user=guest into dXNlcj1ndWVzdA== is an example of which reversible encoding?
+            answer: [base64, "base 64"]
+            format: "******"
+            xp: 10
+  - title: Try it on two machines
+    sections:
+      - title: "Lab: catch a request and change it"
+        file: 05-lab-intercept.md
+        machine:
+          image: club/burp-intercept:latest
+          port: 80
+          flag: udsm{burp_sees_every_request_[USER_HASH]}
+        questions:
+          - id: param
+            question: Which value in the held request did you change from guest to admin?
+            answer: [role]
+            format: "****"
+            xp: 20
+          - id: flag
+            question: What is the flag behind the staff door?
+            flag: true
+            xp: 40
+      - title: "Lab: replay a request with Repeater"
+        file: 06-lab-repeater.md
+        machine:
+          image: club/burp-repeater:latest
+          port: 80
+          flag: udsm{repeater_replays_and_edits_[USER_HASH]}
+        questions:
+          - id: item
+            question: Which item name did you send instead of "sticker" to get the flag?
+            answer: [staff-pass, "staff pass", staffpass]
+            format: "**********"
+            xp: 20
+          - id: flag
+            question: What is the flag the staff pass gives you?
+            flag: true
+            xp: 40

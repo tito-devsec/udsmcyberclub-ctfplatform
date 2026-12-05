@@ -1,0 +1,60 @@
+title: "A06: Insecure Design"
+summary: The code is perfect and the app is still broken, because a needed control was never designed. Beat a checkout with a negative quantity.
+description: |
+  Insecure Design is a missing or ineffective security control that no amount of clean coding
+  can fix, because the threat was never considered. This module draws the line between a design
+  flaw and an implementation bug, teaches abuse-case thinking (negative, zero, huge, repeated,
+  out-of-order, parallel), and covers threat modelling and enforced invariants. The lab is a
+  shop whose checkout never decided what a negative quantity means, so you buy your way to the
+  flag.
+
+  Authored by tito-devsec for the UDSM Cyber Club.
+category: web
+difficulty: medium
+minutes: 35
+icon: laptop-code
+updated: "2026-12-03"
+order: 70
+sequential: true
+chapters:
+  - title: The weakness
+    sections:
+      - title: What Insecure Design is
+        file: 01-what-is-insecure-design.md
+        questions:
+          - id: difference
+            question: A flaw that a perfect implementation still cannot fix, because the control was never planned, is a design flaw or an implementation bug?
+            answer: [design flaw, "a design flaw", design]
+            format: "****** ****"
+          - id: abuse
+            question: What kind of case do you imagine to find design flaws — how a feature could be used in a way the designer did not intend?
+            answer: [abuse case, "abuse cases", "abuse-case", "abuse case thinking"]
+            format: "***** ****"
+          - id: threat
+            question: What activity during design lists how a feature could be attacked and designs a control for each? (two words)
+            answer: [threat modelling, threat modeling, "threat-modelling", "threat model"]
+            format: "****** *********"
+            xp: 10
+  - title: The lab
+    sections:
+      - title: "Lab: the checkout that pays you"
+        file: 02-lab-negative-quantity.md
+        machine:
+          image: club/owasp-a06:latest
+          port: 80
+          flag: udsm{design_for_the_abuse_case_[USER_HASH]}
+        questions:
+          - id: quantity
+            question: What kind of quantity did you order to grow your balance instead of spending it?
+            answer: [negative, "a negative quantity", "negative quantity"]
+            format: "********"
+            xp: 20
+          - id: invariant
+            question: Which rule should always hold but does not — a purchase must never do what to your balance? (it must never ___ it)
+            answer: [increase, "increase it", "raise", "grow"]
+            format: "********"
+            xp: 20
+          - id: flag
+            question: What is the flag you bought?
+            flag: true
+            xp: 40

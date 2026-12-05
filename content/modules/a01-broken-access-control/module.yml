@@ -1,0 +1,60 @@
+title: "A01: Broken Access Control"
+summary: Change a number in a URL and read a document that was never yours. The number-one risk on the OWASP list.
+description: |
+  Broken Access Control is a failure to stop a logged-in user from acting outside their
+  permissions — reading another person's data, reaching an admin page, or replaying a
+  privileged action. This module explains authentication versus authorisation, the common
+  shapes (IDOR, force browsing, missing function-level checks, parameter tampering), how to
+  test for each, and how to shut them down. The lab is a classic insecure direct object
+  reference: one number stands between you and the club president's private receipt.
+
+  Authored by tito-devsec for the UDSM Cyber Club.
+category: web
+difficulty: easy
+minutes: 35
+icon: unlock
+updated: "2026-12-03"
+order: 20
+sequential: true
+chapters:
+  - title: The weakness
+    sections:
+      - title: What Broken Access Control is
+        file: 01-what-is-broken-access-control.md
+        questions:
+          - id: authvsauthz
+            question: Which word means "what you are allowed to do" rather than "who you are" — authentication or authorisation?
+            answer: [authorisation, authorization]
+            format: "*************"
+          - id: idor
+            question: What is the short name for showing an item by an id in the request without checking it belongs to you?
+            answer: [idor, "insecure direct object reference"]
+            format: "****"
+          - id: deny
+            question: What default should access control start from, so everything is forbidden unless a rule allows it?
+            answer: [deny by default, "deny-by-default", deny, "default deny"]
+            format: "**** ** *******"
+            xp: 10
+  - title: The lab
+    sections:
+      - title: "Lab: the president's receipt"
+        file: 02-lab-receipts.md
+        machine:
+          image: club/owasp-a01:latest
+          port: 80
+          flag: udsm{check_access_on_the_server_[USER_HASH]}
+        questions:
+          - id: param
+            question: Which URL value did you change to see another person's receipt?
+            answer: [id, "?id", "id="]
+            format: "**"
+            xp: 20
+          - id: which
+            question: Which receipt number holds the flag?
+            answer: ["1", one]
+            format: "*"
+            xp: 20
+          - id: flag
+            question: What is the flag on the president's receipt?
+            flag: true
+            xp: 40

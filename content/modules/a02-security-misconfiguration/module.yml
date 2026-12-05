@@ -1,0 +1,59 @@
+title: "A02: Security Misconfiguration"
+summary: Default passwords, debug mode left on, leaky errors — insecure because of how it was set up, not how it was coded.
+description: |
+  Security Misconfiguration is the risk that a system is insecure because of its settings:
+  default accounts never changed, debug mode left on in production, verbose errors that leak
+  internals, unnecessary features exposed, missing hardening and security headers. This
+  module shows what to look for, how to make an app give itself away, and how to harden it.
+  The lab is an admin panel shipped with the vendor's default login and debug mode still on.
+
+  Authored by tito-devsec for the UDSM Cyber Club.
+category: web
+difficulty: easy
+minutes: 30
+icon: triangle-warning
+updated: "2026-12-03"
+order: 30
+sequential: true
+chapters:
+  - title: The weakness
+    sections:
+      - title: What Security Misconfiguration is
+        file: 01-what-is-security-misconfiguration.md
+        questions:
+          - id: defaults
+            question: What is the first thing to try against any admin panel or device — the vendor's documented default what?
+            answer: [default credentials, "default password", "default passwords", "default login", defaults]
+            format: "******* ***********"
+          - id: debug
+            question: Which mode, if left on in production, turns errors into detailed pages that leak internals?
+            answer: [debug, "debug mode"]
+            format: "*****"
+          - id: tool
+            question: Name one attack-box tool that guesses hidden paths like /admin or /backup. (dirb or gobuster)
+            answer: [dirb, gobuster, "feroxbuster"]
+            format: "****"
+            xp: 10
+  - title: The lab
+    sections:
+      - title: "Lab: the untouched admin panel"
+        file: 02-lab-default-admin.md
+        machine:
+          image: club/owasp-a02:latest
+          port: 80
+          flag: udsm{change_the_default_password_[USER_HASH]}
+        questions:
+          - id: creds
+            question: Which username and password opened the panel? (write it as user/pass)
+            answer: ["admin/admin", "admin / admin", "admin:admin"]
+            format: "*****/*****"
+            xp: 20
+          - id: leak
+            question: Which setting, left on, printed the default login on the page for everyone to see?
+            answer: [debug, "debug mode", "debug=1"]
+            format: "*****"
+            xp: 20
+          - id: flag
+            question: What is the flag inside the admin panel?
+            flag: true
+            xp: 40

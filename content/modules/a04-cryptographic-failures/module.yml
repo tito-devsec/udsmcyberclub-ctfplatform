@@ -1,0 +1,60 @@
+title: "A04: Cryptographic Failures"
+summary: When protection is missing, weak, or only pretending — the classic being a login cookie that is base64, not encrypted.
+description: |
+  Cryptographic Failures covers sensitive data that is not protected properly: sent without
+  TLS, stored with weak or broken algorithms, passwords hashed with MD5, or "protected" with
+  an encoding like base64 that anyone can reverse. This module draws the line between encoding
+  and encryption, shows how to inspect and forge weakly protected cookies and tokens, and
+  covers strong hashing and transport. The lab is a session cookie that only base64-encodes
+  your role.
+
+  Authored by tito-devsec for the UDSM Cyber Club.
+category: web
+difficulty: medium
+minutes: 35
+icon: key-lock-crypto
+updated: "2026-12-03"
+order: 50
+sequential: true
+chapters:
+  - title: The weakness
+    sections:
+      - title: What Cryptographic Failures are
+        file: 01-what-are-cryptographic-failures.md
+        questions:
+          - id: encoding
+            question: Base64 turns data into a reversible re-spelling. Is it encoding or encryption?
+            answer: [encoding, "an encoding"]
+            format: "********"
+          - id: hashing
+            question: Name one slow, salted algorithm you should hash passwords with instead of MD5. (bcrypt, scrypt or argon2)
+            answer: [bcrypt, scrypt, argon2, "argon2id"]
+            format: "******"
+          - id: transit
+            question: What should protect sensitive data in transit so it cannot be read on the network? (the S in HTTPS)
+            answer: [tls, https, "ssl/tls", ssl]
+            format: "***"
+            xp: 10
+  - title: The lab
+    sections:
+      - title: "Lab: the base64 session cookie"
+        file: 02-lab-base64-cookie.md
+        machine:
+          image: club/owasp-a04:latest
+          port: 80
+          flag: udsm{encoding_is_not_encryption_[USER_HASH]}
+        questions:
+          - id: decoded
+            question: When you base64-decode the starting cookie, what text does it contain?
+            answer: ["user=guest", "user = guest"]
+            format: "**********"
+            xp: 20
+          - id: changed
+            question: What did you change that text to before re-encoding it?
+            answer: ["user=admin", "user = admin"]
+            format: "**********"
+            xp: 20
+          - id: flag
+            question: What is the flag on the secret page?
+            flag: true
+            xp: 40

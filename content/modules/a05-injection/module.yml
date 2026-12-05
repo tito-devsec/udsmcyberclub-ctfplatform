@@ -1,0 +1,59 @@
+title: "A05: Injection"
+summary: Make a database read your input as a command. The classic web attack, learned by hand on a search box.
+description: |
+  Injection is untrusted input reaching an interpreter — a database, the shell — and being run
+  as code instead of treated as data. This module shows the root cause (building commands by
+  gluing strings together), how to probe with a quote, how to rewrite a query with OR and
+  comments, and the one real fix: parameterised queries. The lab is a product search with a
+  Debug box, so you can watch your input change the SQL and read a hidden row.
+
+  Authored by tito-devsec for the UDSM Cyber Club.
+category: web
+difficulty: medium
+minutes: 40
+icon: syringe
+updated: "2026-12-03"
+order: 60
+sequential: true
+chapters:
+  - title: The weakness
+    sections:
+      - title: What Injection is
+        file: 01-what-is-injection.md
+        questions:
+          - id: quote
+            question: Which single character do you add to a field first, to see if your input reaches the SQL?
+            answer: ["'", "single quote", "a single quote", quote]
+            format: "*"
+          - id: comment
+            question: Which two characters start a comment in SQL, cutting off the rest of the query?
+            answer: ["--"]
+            format: "**"
+          - id: fix
+            question: What is the real fix — queries that keep your input as data, separate from the SQL text?
+            answer: [parameterised queries, parameterized queries, "prepared statements", parameterised, parameterized, "prepared statement"]
+            format: "************* *******"
+            xp: 10
+  - title: The lab
+    sections:
+      - title: "Lab: injecting the product search"
+        file: 02-lab-sql-search.md
+        machine:
+          image: club/owasp-a05:latest
+          port: 80
+          flag: udsm{bind_your_sql_parameters_[USER_HASH]}
+        questions:
+          - id: column
+            question: Which column, kept at 0 for normal products, did your injection flip to reveal the hidden note?
+            answer: [hidden, "hidden=1"]
+            format: "******"
+            xp: 20
+          - id: table
+            question: Which table does the search query read from?
+            answer: [products]
+            format: "********"
+            xp: 20
+          - id: flag
+            question: What is the flag in the hidden staff note?
+            flag: true
+            xp: 40

@@ -1,0 +1,59 @@
+title: "A08: Software or Data Integrity Failures"
+summary: A cookie with a checksum that still forges — because a hash with no secret is not a signature.
+description: |
+  Software or Data Integrity Failures is about trusting data or code without verifying it was
+  not tampered with: editable tokens with no signature, a checksum that uses an unkeyed hash,
+  insecure deserialisation, and unverified updates. This module separates integrity from
+  confidentiality, explains why a real tamper check needs a secret key (HMAC), and shows how to
+  forge an unkeyed tag. The lab is an auth cookie protected only by md5(role).
+
+  Authored by tito-devsec for the UDSM Cyber Club.
+category: web
+difficulty: medium
+minutes: 35
+icon: file-code
+updated: "2026-12-03"
+order: 90
+sequential: true
+chapters:
+  - title: The weakness
+    sections:
+      - title: What Integrity Failures are
+        file: 01-what-are-integrity-failures.md
+        questions:
+          - id: question
+            question: Integrity is about tamper-evidence — can an attacker change data without being what?
+            answer: [caught, detected, "being caught", "being detected", noticed]
+            format: "******"
+          - id: hmac
+            question: What keyed tag, made with a secret the server alone knows, proves data was not tampered with? (four letters)
+            answer: [hmac, "message authentication code", signature]
+            format: "****"
+          - id: unkeyed
+            question: Why can an attacker forge an md5(role) tag? Because it has no ___.
+            answer: [secret, key, "secret key", "secret or key"]
+            format: "******"
+            xp: 10
+  - title: The lab
+    sections:
+      - title: "Lab: forging the auth cookie"
+        file: 02-lab-forged-cookie.md
+        machine:
+          image: club/owasp-a08:latest
+          port: 80
+          flag: udsm{sign_the_data_you_trust_[USER_HASH]}
+        questions:
+          - id: algo
+            question: The 32-hex-character tag on the cookie is which hash algorithm?
+            answer: [md5, "md5 hash"]
+            format: "***"
+            xp: 20
+          - id: role
+            question: Which role did you forge a cookie for to reach the panel?
+            answer: [admin]
+            format: "*****"
+            xp: 20
+          - id: flag
+            question: What is the flag in the admin panel?
+            flag: true
+            xp: 40
