@@ -1,0 +1,33 @@
+title: "Burp Lab: Replay a Request with Repeater"
+summary: "The shop only sells a sticker. Replay the purchase in Burp Repeater and buy something it never offered."
+scenario: |
+  The club shop shows one item: a sticker. There is a second item the shop will happily
+  sell if asked, but no button ever offers it.
+
+  Buy the sticker once with Burp's Proxy on. Find that POST in **HTTP history**, send it
+  to **Repeater**, and change the item name. Staff carry a different pass — try
+  `staff-pass`. Send the edited request and the shop sells it to you, flag included.
+
+  This is the second lab of the OWASP Top 10 path, free to train on here.
+category: web
+difficulty: easy
+minutes: 20
+icon: browser
+creator: tito-devsec
+updated: "2026-12-05"
+order: 11
+machine:
+  image: club/burp-repeater:latest
+  port: 80
+  flag: udsm{repeater_replays_and_edits_[USER_HASH]}
+tasks:
+  - id: item
+    question: "Which item name did you send instead of sticker to get the flag?"
+    answer: ["staff-pass", "staff pass", "staffpass"]
+    format: "**********"
+    hint: "The page text hints that staff carry a different pass."
+    xp: 20
+  - id: flag
+    question: "What is the flag the staff pass gives you?"
+    flag: true
+    xp: 40

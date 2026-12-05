@@ -1,0 +1,32 @@
+title: "OWASP A06: Insecure Design"
+summary: "Every line works as written. Nobody decided what a negative quantity should mean — so the shop pays you."
+scenario: |
+  You have 10 coins. The flag item costs 1000. Every line of this shop works exactly as
+  written: the order total is price times quantity. The flaw is in the **design** — no
+  one decided what a negative quantity should mean.
+
+  Order a negative quantity of a cheap item and the total goes negative, so the shop
+  pays you instead of charging you. Build up enough coins, then buy the flag. This is a
+  missing abuse-case, not a typo, and no input-validation one-liner fully fixes it.
+category: web
+difficulty: medium
+minutes: 25
+icon: laptop-code
+creator: tito-devsec
+updated: "2026-12-05"
+order: 17
+machine:
+  image: club/owasp-a06:latest
+  port: 80
+  flag: udsm{design_for_the_abuse_case_[USER_HASH]}
+tasks:
+  - id: quantity
+    question: "What kind of quantity pays coins back to you instead of charging you?"
+    answer: ["negative", "a negative number", "negative number"]
+    format: "********"
+    hint: "total = price x quantity, with no rule that quantity must be positive."
+    xp: 20
+  - id: flag
+    question: "What is the flag once you can afford the flag item?"
+    flag: true
+    xp: 40

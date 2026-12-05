@@ -1,0 +1,32 @@
+title: "OWASP A08: Software or Data Integrity Failures"
+summary: "The role cookie is protected by a keyless checksum. Forge a valid-looking admin cookie yourself."
+scenario: |
+  The site stores your role in an `auth` cookie and "protects" it with a checksum: the
+  role, a dot, and the **MD5 of the role**. There is no secret in that checksum, so
+  anyone can compute it for any role they like.
+
+  You arrive as `guest` (cookie `guest.<md5 of guest>`). Build the same shape for
+  `admin` — `admin.` followed by the MD5 of the word `admin` — set that cookie, and open
+  `/panel` for the flag. A real integrity check needs an HMAC with a server-only secret.
+category: web
+difficulty: medium
+minutes: 25
+icon: file-code
+creator: tito-devsec
+updated: "2026-12-05"
+order: 19
+machine:
+  image: club/owasp-a08:latest
+  port: 80
+  flag: udsm{sign_the_data_you_trust_[USER_HASH]}
+tasks:
+  - id: hash
+    question: "Which keyless hash is used as the cookie's checksum?"
+    answer: ["md5"]
+    format: "***"
+    hint: "role.<hash of role>, with no secret key, is forgeable by anyone."
+    xp: 20
+  - id: flag
+    question: "What is the flag in the admin panel at /panel?"
+    flag: true
+    xp: 40

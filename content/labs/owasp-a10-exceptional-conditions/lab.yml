@@ -1,0 +1,32 @@
+title: "OWASP A10: Mishandling of Exceptional Conditions"
+summary: "The vault opens for clearance 5 and up, and yours is 1. See what happens when the clearance is not a number at all."
+scenario: |
+  The club vault releases its secret only to clearance level 5 or higher, and yours is
+  **1**. The check reads your clearance as a number and compares it to 5.
+
+  The mistake is in what happens when that reading goes wrong. Instead of denying on
+  error, the code's `except` branch lets you in. Send a clearance that cannot be read as
+  a number at all — any word — and the conversion throws, the vault **fails open**, and
+  the flag is yours. A safe system fails closed.
+category: web
+difficulty: easy
+minutes: 20
+icon: bug
+creator: tito-devsec
+updated: "2026-12-05"
+order: 21
+machine:
+  image: club/owasp-a10:latest
+  port: 80
+  flag: udsm{fail_closed_on_errors_[USER_HASH]}
+tasks:
+  - id: behaviour
+    question: "When the clearance cannot be read as a number, how does this broken vault fail? (fails ____)"
+    answer: ["open", "fails open", "fail open"]
+    format: "****"
+    hint: "Try /vault?clearance=abc and watch the except branch let you in."
+    xp: 20
+  - id: flag
+    question: "What is the flag once the vault fails open?"
+    flag: true
+    xp: 40

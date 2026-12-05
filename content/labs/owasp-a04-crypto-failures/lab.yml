@@ -1,0 +1,32 @@
+title: "OWASP A04: Cryptographic Failures"
+summary: "The site keeps who you are in a cookie that is only base64-encoded, not encrypted or signed."
+scenario: |
+  When you arrive, the site signs you in as **guest** and stores that in a `session`
+  cookie. The cookie looks scrambled, but it is only **base64** — an encoding anyone can
+  reverse, not a cipher and not a signature.
+
+  Decode the cookie (it reads `user=guest`), change `guest` to `admin`, encode it again,
+  and send it back. The admin-only page at `/secret` then opens and shows the flag.
+  Encoding is not encryption.
+category: web
+difficulty: medium
+minutes: 25
+icon: key-lock-crypto
+creator: tito-devsec
+updated: "2026-12-05"
+order: 15
+machine:
+  image: club/owasp-a04:latest
+  port: 80
+  flag: udsm{encoding_is_not_encryption_[USER_HASH]}
+tasks:
+  - id: encoding
+    question: "Which reversible encoding is the session cookie using?"
+    answer: ["base64", "base 64"]
+    format: "******"
+    hint: "A value like dXNlcj1ndWVzdA== is a giveaway."
+    xp: 20
+  - id: flag
+    question: "What is the flag at /secret once you are admin?"
+    flag: true
+    xp: 40

@@ -1,0 +1,35 @@
+title: "Burp Lab: Catch and Change a Request"
+summary: "Your browser signs every visit as a guest. Catch the request in Burp and change one word before it reaches the server."
+scenario: |
+  The UDSM Cyber Club keeps one notice behind a staff door. The page gives you no
+  "become staff" button on purpose — your browser signs every visit as a **guest**.
+
+  Turn Burp's Proxy intercept on, press the button to open the staff door, and catch
+  the request while it is held. Change the role it carries from `guest` to `admin`,
+  then forward it. The server trusts whatever role arrives, so the door opens and the
+  staff notice — your flag — is shown.
+
+  This is the first lab of the OWASP Top 10 path, pulled out so you can train on it
+  freely. If you have never used Burp, start with the Burp Suite module in that path.
+category: web
+difficulty: easy
+minutes: 20
+icon: browser
+creator: tito-devsec
+updated: "2026-12-05"
+order: 10
+machine:
+  image: club/burp-intercept:latest
+  port: 80
+  flag: udsm{burp_sees_every_request_[USER_HASH]}
+tasks:
+  - id: field
+    question: "Which field in the held request did you change from guest to admin?"
+    answer: ["role"]
+    format: "****"
+    hint: "Look at the hidden form value in the POST body."
+    xp: 20
+  - id: flag
+    question: "What is the flag behind the staff door?"
+    flag: true
+    xp: 40

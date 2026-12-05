@@ -1,0 +1,32 @@
+title: "OWASP A03: Software Supply Chain Failures"
+summary: "The site updates itself from a feed and never checks the feed is the real, signed one."
+scenario: |
+  The club site updates itself from a "feed". It reads the feed named in the `feed`
+  value and applies whatever it says — but it never checks the signature or that the
+  feed is the official one.
+
+  The home page links the signed `official` feed. Point the updater at the untrusted
+  `rogue` feed instead and it applies that just as readily, handing you the flag. In the
+  real world the rogue feed would live on an attacker's own server.
+category: web
+difficulty: easy
+minutes: 20
+icon: file-zipper
+creator: tito-devsec
+updated: "2026-12-05"
+order: 14
+machine:
+  image: club/owasp-a03:latest
+  port: 80
+  flag: udsm{verify_before_you_trust_code_[USER_HASH]}
+tasks:
+  - id: feed
+    question: "Which feed name, applied instead of official, gives up the flag?"
+    answer: ["rogue"]
+    format: "*****"
+    hint: "Change the feed value in /update?feed=official to the untrusted one."
+    xp: 20
+  - id: flag
+    question: "What is the flag the rogue feed applies?"
+    flag: true
+    xp: 40

@@ -1,0 +1,32 @@
+title: "OWASP A05: Injection"
+summary: "The product search pastes what you type straight into an SQL query. Read a row it never meant to show."
+scenario: |
+  The club shop search builds its SQL query by pasting your text straight in. Only
+  products marked not-hidden should ever show, but because your input becomes part of the
+  query, you can change what the query means.
+
+  A Debug box under the results shows the exact query that ran, so you can watch your
+  input bend it. Rewrite the condition so hidden rows come back too — the hidden STAFF
+  NOTE carries the flag. The fix is to bind parameters instead of concatenating them.
+category: web
+difficulty: medium
+minutes: 25
+icon: syringe
+creator: tito-devsec
+updated: "2026-12-05"
+order: 16
+machine:
+  image: club/owasp-a05:latest
+  port: 80
+  flag: udsm{bind_your_sql_parameters_[USER_HASH]}
+tasks:
+  - id: column
+    question: "Which column marks a product as not-for-sale and must be forced true?"
+    answer: ["hidden"]
+    format: "******"
+    hint: "Read the Debug query. It ends with AND hidden = 0."
+    xp: 20
+  - id: flag
+    question: "What is the flag in the hidden staff note?"
+    flag: true
+    xp: 40

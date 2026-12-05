@@ -1,0 +1,31 @@
+title: "OWASP A02: Security Misconfiguration"
+summary: "An admin panel shipped with debug mode on and the vendor's default password never changed."
+scenario: |
+  This admin panel was deployed in a hurry. Two mistakes were left behind: debug mode
+  is still on, and the vendor's default login was never changed.
+
+  Open the home page and read the debug banner — it prints the defaults for you. Then
+  sign in with them to reach the panel and its flag. Neither mistake is a code bug; both
+  are configuration a safe deployment would have fixed.
+category: web
+difficulty: easy
+minutes: 20
+icon: triangle-warning
+creator: tito-devsec
+updated: "2026-12-05"
+order: 13
+machine:
+  image: club/owasp-a02:latest
+  port: 80
+  flag: udsm{change_the_default_password_[USER_HASH]}
+tasks:
+  - id: creds
+    question: "Which username opens the panel with its own name as the password?"
+    answer: ["admin"]
+    format: "*****"
+    hint: "The debug banner on the home page prints the first-run default login."
+    xp: 20
+  - id: flag
+    question: "What is the flag inside the admin panel?"
+    flag: true
+    xp: 40

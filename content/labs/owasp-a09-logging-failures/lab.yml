@@ -1,0 +1,38 @@
+title: "OWASP A09: Security Logging & Alerting Failures"
+summary: "The club was raided and nobody noticed. The whole attack is in the access log. Read it and replay the theft."
+scenario: |
+  The club site was raided last night and nobody noticed, because the logs are written
+  but never read and nothing raises an alert. Everything the attacker did is sitting in
+  the access log in plain sight.
+
+  Open `/logs`, find the one request that should have set off an alarm — a successful
+  export (status **200**) using a leaked token — and replay it to see what was taken.
+  The attacker came from a single suspicious IP; the 200 export line hands you the token.
+category: web
+difficulty: easy
+minutes: 25
+icon: list
+creator: tito-devsec
+updated: "2026-12-05"
+order: 20
+machine:
+  image: club/owasp-a09:latest
+  port: 80
+  flag: udsm{logs_reveal_the_intruder_[USER_HASH]}
+tasks:
+  - id: ip
+    question: "Which IP address in the log is the attacker's?"
+    answer: ["10.10.14.9"]
+    format: "**.**.**.*"
+    hint: "One client scans /admin, /backup and /.git/config, then exports."
+    xp: 20
+  - id: status
+    question: "Which status code marks the attacker's successful export?"
+    answer: ["200", "200 ok", "ok"]
+    format: "***"
+    hint: "The export that worked, not the 401 that was refused."
+    xp: 20
+  - id: flag
+    question: "What is the flag in the stolen member-data export?"
+    flag: true
+    xp: 40

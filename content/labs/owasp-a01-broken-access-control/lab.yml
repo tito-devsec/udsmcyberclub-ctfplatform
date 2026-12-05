@@ -1,0 +1,32 @@
+title: "OWASP A01: Broken Access Control"
+summary: "The receipt page shows a receipt by its number and never checks it is yours. Read the president's receipt."
+scenario: |
+  You are signed in as **guest** and your receipt is number 42. The page shows "your"
+  receipt by its number in the URL — `/receipt?id=42` — but it never checks that the
+  number actually belongs to you.
+
+  Change the number. The club president holds receipt number **1**, and that receipt
+  carries the flag. This is an Insecure Direct Object Reference (IDOR): access control
+  that lives only in the link is no control at all.
+category: web
+difficulty: easy
+minutes: 20
+icon: unlock
+creator: tito-devsec
+updated: "2026-12-05"
+order: 12
+machine:
+  image: club/owasp-a01:latest
+  port: 80
+  flag: udsm{check_access_on_the_server_[USER_HASH]}
+tasks:
+  - id: idparam
+    question: "Which receipt number holds the president's private note?"
+    answer: ["1"]
+    format: "*"
+    hint: "The president is the first account the club ever made."
+    xp: 20
+  - id: flag
+    question: "What is the flag in the president's receipt?"
+    flag: true
+    xp: 40
